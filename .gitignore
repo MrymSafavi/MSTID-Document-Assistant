@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Environment variables
+.env
+.env.*
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Build
+build/
+dist/
+*.egg-info/
+
+# Ignored project directories
+final_implement/
+data/
+Final_Codes/
+hybrid_Thesis_new/
+hybrid_Thesis_new_total_data/
+plain_text_Thesis/
+Uni/
+Datasets/
+pdfs/
+temp/
+
+# .csv
+llm_stractured_output_result.csv
+top_chunks_chroma_chunk10_llm_answer.csv
+
+#.rar
+*.rar
+
+# ML model weights
+*.safetensors
+
+# Django
+db.sqlite3

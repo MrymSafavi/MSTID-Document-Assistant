@@ -1,0 +1,318 @@
+@font-face {
+    font-family: 'BNazanin';
+    src: url('../fonts/BNazanin.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+}
+
+:root {
+    --primary-color: #0056b3;
+    --secondary-color: #f8f9fa;
+    --border-color: #dee2e6;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    --text-color: #333;
+}
+
+body {
+    font-family: 'BNazanin', "Times New Roman";
+    background-color: #e9ecef;
+    color: var(--text-color);
+    margin: 0;
+    padding: 2rem;
+    line-height: 1.7;
+    text-align: right;
+    text-align: justify;
+}
+
+body, input, button, textarea {
+    font-family: 'BNazanin', "Times New Roman";
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+#query-input {
+    width: 100%;
+    padding-left: 40px; 
+}
+
+.clear-btn {
+    position: absolute;
+    left: 10px; 
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #888;
+    display: none; 
+    padding: 0;
+    line-height: 1;
+}
+
+.clear-btn:hover {
+    color: #d32f2f; 
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    background: #fff;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px var(--shadow-color);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1rem;
+}
+
+header h1 {
+    color: var(--primary-color);
+    margin: 0;
+}
+
+#qa-form {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+#query-input {
+    flex-grow: 1;
+    padding: 12px 15px;
+    font-size: 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    transition: box-shadow 0.3s ease;
+}
+
+#query-input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 86, 179, 0.2);
+}
+
+button[type="submit"] {
+    padding: 12px 25px;
+    font-family: 'BNazanin', Tahoma, sans-serif;
+    font-size: 16px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button[type="submit"]:hover {
+    background-color: #004494;
+}
+
+#loader {
+    text-align: center;
+    padding: 2rem;
+    font-size: 1.2rem;
+    color: #666;
+}
+
+
+#answer-output {
+    max-height: 200px;
+    overflow-y: auto;
+    padding-left: 10px; 
+}
+
+.answer-section {
+    background-color: var(--secondary-color);
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+    border-right: 5px solid var(--primary-color);
+}
+
+.docs-section h2, .answer-section h2 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+}
+
+.doc-card {
+    background: #fff;
+    border: 1px solid var(--border-color);
+    margin-bottom: 10px;
+    border-radius: 8px;
+    overflow: hidden; 
+    transition: box-shadow 0.3s ease;
+}
+
+.doc-card:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.doc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    cursor: pointer;
+    background-color: var(--secondary-color);
+    font-weight: bold;
+    gap: 10px;
+}
+
+.doc-title-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.doc-badge {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* Colors */
+.badge-thesis {
+    background-color: #f3e8ff;
+    color: #7e22ce;
+}
+
+.badge-research {
+    background-color: #e0f2fe;
+    color: #0369a1;
+}
+
+.badge-faq {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.doc-header {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    cursor: pointer;
+    padding: 15px; 
+}
+
+.doc-header h4 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: #333;
+}
+
+.logo-container {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    gap: 10px;
+    z-index: 1000;
+}
+
+@media (max-width: 1000px) {
+    .logo-container {
+        position: static; 
+        margin: 20px auto; 
+    }
+}
+
+.site-logo {   
+    height: 70px;      
+    width: auto;       
+}
+
+.doc-header.open::after {
+    transform: rotate(-45deg);
+}
+
+.doc-content {
+    padding: 0 1.5rem;
+    max-height: 0; 
+    overflow: hidden;
+    transition: max-height 0.5s ease-in-out, padding 0.5s ease-in-out; 
+}
+
+ .doc-content.visible {
+    padding: 1.5rem;
+    max-height: 1000px; 
+    border-top: 1px solid #eee;
+}
+
+.doc-content p {
+    margin: 0.5rem 0;
+}
+
+#main-content { transition: filter 0.3s ease; }
+#main-content.blurred { filter: blur(5px); }
+
+.doc-content.expanded { max-height: 300px; }
+
+.modal {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;  background-color: rgba(0, 0, 0, 0.6);
+    display: none; align-items: center; justify-content: center;
+    z-index: 1000;
+}
+.hidden { display: none; }
+.modal-card {
+    background: white; padding: 20px; border-radius: 10px;
+    width: 80%; max-height: 80vh; overflow-y: auto; position: relative;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+.close-icon { position: absolute; top: 10px; left: 10px; cursor: pointer; font-size: 24px;     font-weight: bold;
+    line-height: 1;}
+.close-btn-footer { display: block; margin: 20px auto; padding: 10px 20px; cursor: pointer; }
+
+.close-icon:hover {
+    color: #000;
+}
+
+.doc-content {
+    padding: 0 1.5rem;
+    max-height: 0; 
+    overflow: hidden;
+    transition: max-height 0.4s ease-in-out, padding 0.4s ease-in-out; 
+}
+
+.doc-content.open {
+    max-height: 500px;
+    padding: 15px;
+    border-top: 1px solid #eee;
+}
+
+.read-more-link {
+    display: block;
+    cursor: pointer;
+    color: #686c70;
+    text-align: left; 
+    margin-top: 10px;
+    font-size: 0.85em;
+    text-decoration: underline;
+    font-weight: bold;
+}
+
+.chevron {
+    width: 8px;
+    height: 8px;
+    border-left: 2px solid #5f6368;
+    border-bottom: 2px solid #5f6368;
+    transform: rotate(45deg);
+    transition: transform 0.3s ease-in-out;
+} 
+
+.chevron.rotate {
+    transform: translateY(-2px) rotate(-45deg);
+}
+

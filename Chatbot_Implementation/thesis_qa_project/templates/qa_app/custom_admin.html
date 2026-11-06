@@ -1,0 +1,351 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>داشبورد مدیریت</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        /* فونت و تنظیمات پایه */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'SmartFont', 'BNazanin', "Times New Roman";
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #333;
+        }
+
+        /* کارت اصلی داشبورد */
+        .dashboard-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 650px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            padding: 40px;
+            box-sizing: border-box;
+        }
+
+        /* هدر کارت */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eaeaea;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 20px;
+            margin: 0;
+            color: #1a1a1a;
+            font-weight: bold;
+        }
+
+        .header .welcome-badge {
+            background: #f0f4f8;
+            color: #5c6ac4;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        /* بخش کرالینگ */
+        .crawling-section {
+            background: #fafbfc;
+            border: 1px solid #eef0f2;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .crawling-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .crawling-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin: 0 0 10px 0;
+        }
+
+        .crawling-desc {
+            font-size: 14px;
+            color: #666;
+            margin: 0 0 25px 0;
+            line-height: 1.6;
+        }
+
+        /* دکمه اصلی */
+        .btn-start {
+            background: #10b981; /* رنگ سبز مینیمال */
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: bold;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-start:hover {
+            background: #059669;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-start:disabled {
+            background: #a7f3d0;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* نوار پیشرفت (Progress Bar) */
+        .progress-container {
+            display: none; /* در حالت عادی مخفی است */
+            margin-top: 25px;
+            text-align: right;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: #555;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #10b981, #34d399);
+            border-radius: 10px;
+            transition: width 0.4s ease;
+        }
+
+        .status-text {
+            color: #6366f1;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.6; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-card">
+        <!-- هدر داشبورد -->
+        <div class="header">
+            <h1>داشبورد مدیریت سیستم پرسش و پاسخ</h1>
+            <span class="welcome-badge">خوش آمدید</span>
+        </div>
+
+        <!-- بخش عملیات کرالینگ -->
+        <div class="crawling-section" id="crawlingBox">
+            <!-- <div class="crawling-icon">🕷️</div> -->
+             <div class="crawling-icon">
+                <!-- آیکون SVG شبکه و دیتابیس (رنگ سبز همخوان با دکمه) -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                    <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                    <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                    <path d="M12 12v9"></path>
+                    <path d="M12 5v7"></path>
+                    <circle cx="12" cy="12" r="3" fill="#ffffff" stroke="#10b981" stroke-width="2"></circle>
+                </svg>
+            </div>
+            <h2 class="crawling-title">به‌روزرسانی پایگاه دانش</h2>
+            <p class="crawling-desc">با شروع عملیات کرالینگ، سیستم به صورت خودکار داده‌های جدید را از منابع تعیین شده استخراج و در پایگاه داده ذخیره می‌کند.</p>
+            
+            <button id="startBtn" class="btn-start" onclick="startCrawling()">
+                شروع کرالینگ (Crawling)
+            </button>
+
+            <!-- نوار پیشرفت -->
+            <div class="progress-container" id="progressWrapper">
+                <div class="progress-header">
+                    <span id="statusText" class="status-text">در حال راه‌اندازی خزنده‌ها...</span>
+                    <span id="percentageText">0%</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressBar"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- <script>
+        function startCrawling() {
+            const btn = document.getElementById('startBtn');
+            const progressWrapper = document.getElementById('progressWrapper');
+            const progressBar = document.getElementById('progressBar');
+            const percentageText = document.getElementById('percentageText');
+            const statusText = document.getElementById('statusText');
+            const crawlingBox = document.getElementById('crawlingBox');
+
+            // غیرفعال کردن دکمه و نمایش نوار پیشرفت
+            btn.disabled = true;
+            btn.innerText = "در حال اجرا...";
+            progressWrapper.style.display = 'block';
+            crawlingBox.style.borderColor = '#10b981';
+
+            // شبیه‌سازی پیشرفت کرالینگ (Async Simulation)
+            let progress = 0;
+            
+            const interval = setInterval(() => {
+                // افزایش تصادفی بین 1 تا 8 درصد برای طبیعی‌تر شدن
+                progress += Math.floor(Math.random() * 8) + 1; 
+                
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval);
+                    
+                    // اتمام عملیات
+                    statusText.innerText = "کرالینگ با موفقیت به پایان رسید!";
+                    statusText.style.color = "#10b981";
+                    statusText.style.animation = "none";
+                    btn.innerText = "عملیات تکمیل شد";
+                    
+                    // می‌توانید در اینجا صفحه را رفرش کنید یا دکمه را بعد از چند ثانیه به حالت اول برگردانید
+                } else if (progress > 70) {
+                    statusText.innerText = "در حال ذخیره‌سازی داده‌ها در دیتابیس...";
+                } else if (progress > 30) {
+                    statusText.innerText = "در حال پردازش محتوا و استخراج متون...";
+                }
+
+                // آپدیت UI
+                progressBar.style.width = progress + '%';
+                percentageText.innerText = progress + '%';
+                
+            }, 600); // سرعت آپدیت شبیه‌ساز (هر 600 میلی‌ثانیه)
+        }
+    </script> -->
+
+    <script>
+        let pollInterval = null;
+
+        async function startCrawling() {
+            const btn = document.getElementById('startBtn');
+            const progressWrapper = document.getElementById('progressWrapper');
+            const progressBar = document.getElementById('progressBar');
+            const percentageText = document.getElementById('percentageText');
+            const statusText = document.getElementById('statusText');
+            const crawlingBox = document.getElementById('crawlingBox');
+
+            // Disable button and initialize UI
+            btn.disabled = true;
+            btn.innerText = "در حال اجرا...";
+            progressWrapper.style.display = 'block';
+            crawlingBox.style.borderColor = '#10b981';
+            statusText.style.color = '';
+            statusText.innerText = "در حال ارسال درخواست به سرور...";
+
+            try {
+                const response = await fetch("{% url 'start_crawl' %}", {
+                    method: "POST",
+                    headers: {
+                        "X-CSRFToken": "{{ csrf_token }}",
+                        "Content-Type": "application/json"
+                    }
+                });
+
+                const data = await response.json();
+
+                // If a crawl is already running (409) or just started (200), begin polling status
+                if (!response.ok && response.status !== 409) {
+                    throw new Error(data.message || "خطا در شروع کرالینگ");
+                }
+
+                pollCrawlStatus();
+                pollInterval = setInterval(pollCrawlStatus, 1500);
+
+            } catch (error) {
+                statusText.innerText = "خطا در ارتباط با سرور: " + error.message;
+                statusText.style.color = "#ef4444";
+                crawlingBox.style.borderColor = "#ef4444";
+                btn.disabled = false;
+                btn.innerText = "تلاش مجدد";
+            }
+        }
+
+        async function pollCrawlStatus() {
+            const btn = document.getElementById('startBtn');
+            const progressBar = document.getElementById('progressBar');
+            const percentageText = document.getElementById('percentageText');
+            const statusText = document.getElementById('statusText');
+            const crawlingBox = document.getElementById('crawlingBox');
+
+            try {
+                const res = await fetch("{% url 'crawl_status' %}");
+                const data = await res.json();
+
+                if (data.retry) return; // Skip tick if JSON file was mid-write
+
+                // Adjust these keys if your `status` object uses different JSON field names
+                const progress = data.progress ?? 0;
+                const message = data.message || data.description || data.current_step || "در حال پردازش...";
+                const state = data.status || data.state || "";
+
+                progressBar.style.width = progress + '%';
+                percentageText.innerText = progress + '%';
+                statusText.innerText = message;
+
+                // Handle Error State (when status.fail() is called in Python)
+                if (state === 'failed' || state === 'error' || data.error) {
+                    clearInterval(pollInterval);
+                    statusText.innerText = "خطا: " + (data.error || message);
+                    statusText.style.color = "#ef4444";
+                    statusText.style.animation = "none";
+                    crawlingBox.style.borderColor = "#ef4444";
+                    btn.disabled = false;
+                    btn.innerText = "تلاش مجدد";
+                    return;
+                }
+
+                // Handle Completion State (when status.finish() is called or progress reaches 100)
+                if (state === 'finished' || state === 'completed' || (!data.is_running && progress >= 100)) {
+                    clearInterval(pollInterval);
+                    progressBar.style.width = '100%';
+                    percentageText.innerText = '100%';
+                    statusText.innerText = "کرالینگ و OCR با موفقیت به پایان رسید!";
+                    statusText.style.color = "#10b981";
+                    statusText.style.animation = "none";
+                    btn.innerText = "عملیات تکمیل شد";
+                    btn.disabled = false;
+                }
+            } catch (err) {
+                console.error("Error polling status:", err);
+            }
+        }
+    </script>
+
+</body>
+</html>
