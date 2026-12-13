@@ -9,10 +9,11 @@ from qdrant_client.models import (
     FieldCondition,
     MatchText,
     MatchTextAny,
+    MatchPhrase,
     Range,
 )
 from qdrant_client.models import models
-from Final_Codes.config import embeddings, sparse_embeddings, client, COLLECTION
+from Advance_RAG.config import embeddings, sparse_embeddings, client, COLLECTION
 
 def _build_field_condition(
     key: str,
@@ -48,7 +49,9 @@ def _build_field_condition(
     conditions.append(
         FieldCondition(
             key=key,
-            match=MatchTextAny(text_any=str(value)),
+            # match=MatchTextAny(text_any=str(value)),
+            match=MatchText(text=str(value)),
+            # match=MatchPhrase(phrase=str(value))
         )
     )
 
@@ -176,4 +179,5 @@ def retriever_docs(query_extracted_info):
 def doc_retrieve(extracted_data):
     print("retrieving Related Docs...")
     results, file_names = retriever_docs(extracted_data)
+    print(results)
     return results

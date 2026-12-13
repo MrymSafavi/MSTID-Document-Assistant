@@ -1,3 +1,18 @@
+function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+
 window.handleDownload = async function(event, prefix, code) {
     event.preventDefault(); 
     
@@ -129,13 +144,28 @@ document.addEventListener('DOMContentLoaded', function() {
         loader.style.display = 'block';
 
         try {
+            // const response = await fetch('/ask/', {
+            //     method: 'POST',
+            //     headers: { 'Content-Type': 'application/json' },
+            //     body: JSON.stringify({ 
+            //         query: query,
+            //         need_final_response: needAnswer 
+            //     })
+            // });
+            const csrftoken = getCookie('csrftoken') || document.querySelector('[name=csrfmiddlewaretoken]')?.value;
+
             const response = await fetch('/ask/', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ 
+                credentials: 'same-origin',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': csrftoken
+                },
+                body: JSON.stringify({
                     query: query,
-                    need_final_response: needAnswer 
-                })
+                    need_final_response: needAnswer
+                }),
+                signal: abortController.signal
             });
 
             if (!response.ok) throw new Error('Network response was not ok');
@@ -277,6 +307,21 @@ document.addEventListener('DOMContentLoaded', function() {
             closeErrorModal();
         }
     });
+
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
 
     
     function displaySingleDoc(doc) {

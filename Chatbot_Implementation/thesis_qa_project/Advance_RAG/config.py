@@ -18,6 +18,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 VECTOR_SIZE = 1024
 COLLECTION = "hybrid_Thesis_new_total_data"
 LLM_NAME = "gemma4:latest"
+# LLM_NAME = "gemma3:1b"
 API_KEY = "sk-fnc4qsfU9ipah6IM1f9vZA"
 BASE_URL = "http://5.198.179.62/v1"
 # LLM_NAME = "local-coder"

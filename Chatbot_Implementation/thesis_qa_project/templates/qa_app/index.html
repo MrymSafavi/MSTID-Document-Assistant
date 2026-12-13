@@ -6,33 +6,199 @@
     <title>سیستم پرسش و پاسخ پایان‌نامه</title>
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 
-     <style>
-        /* استایل‌های مربوط به مودال خطا که قبلا داشتید */
-        .error-modal-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.4);
+    <style>
+        /* استایل‌های مربوط به مودال خطا و احراز هویت */
+        .custom-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.55);
             backdrop-filter: blur(4px);
-            display: flex; justify-content: center; align-items: center;
-            z-index: 9999; dir: rtl;
-        }
-        .error-modal-box {
-            background: white; padding: 20px 30px; border-radius: 8px;
-            text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-            min-width: 300px;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            direction: rtl;
         }
 
+        .custom-modal-box {
+            background: #ffffff;
+            padding: 28px 32px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            max-width: 420px;
+            width: 90%;
+            animation: modalFadeIn 0.2s ease-out;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .auth-modal-icon {
+            width: 52px;
+            height: 52px;
+            margin: 0 auto 14px;
+            border-radius: 50%;
+            background-color: #eff6ff;
+            color: #1d4ed8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .auth-modal-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 22px;
+        }
+
+        .btn-primary-modal {
+            background-color: #0056b3;
+            color: #ffffff;
+            border: none;
+            padding: 9px 20px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-primary-modal:hover {
+            background-color: #004494;
+        }
+
+        .btn-secondary-modal {
+            background-color: #f1f5f9;
+            color: #475569;
+            border: 1px solid #cbd5e1;
+            padding: 9px 18px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-secondary-modal:hover {
+            background-color: #e2e8f0;
+        }
+
+        /* استایل راهنمای دسترسی مهمان */
+        .guest-access-hint {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-top: 12px;
+            padding: 10px 14px;
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-right: 4px solid #3b82f6;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #334155;
+            line-height: 1.6;
+        }
+
+        .guest-access-hint svg {
+            flex-shrink: 0;
+            color: #3b82f6;
+            margin-top: 2px;
+        }
+
+        .guest-access-hint a {
+            color: #0056b3;
+            font-weight: 600;
+            text-decoration: underline;
+        }
+
+        /* استایل نوار وضعیت کاربر وارد شده */
+        .user-authenticated-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 12px;
+            padding: 10px 14px;
+            background-color: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-right: 4px solid #16a34a;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #166534;
+            line-height: 1.6;
+        }
+
+        .user-authenticated-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .user-authenticated-info svg {
+            flex-shrink: 0;
+            color: #16a34a;
+        }
+
+        .logout-link {
+            color: #dc2626;
+            font-weight: 500;
+            text-decoration: none;
+            font-size: 12.5px;
+            padding: 3px 10px;
+            border: 1px solid #fecaca;
+            background-color: #ffffff;
+            border-radius: 4px;
+            white-space: nowrap;
+            transition: background-color 0.2s ease;
+        }
+
+        .logout-link:hover {
+            background-color: #fef2f2;
+        }
+
+        /* نشانگر قفل روی دکمه مطالعه بیشتر پایان‌نامه */
+
+        .read-more-locked {
+            display: block;
+            cursor: pointer;
+            color: #686c70;
+            text-align: left; 
+            gap: 5px;
+            margin-top: 10px;
+            font-weight: 500;
+            text-decoration: underline;
+            font-weight: bold;
+        }
+
+        /* .read-more-locked {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: #0056b3;
+            cursor: pointer;
+            text-decoration: underline;
+            font-weight: 500;
+        } */
+
+        /* دکمه شناور تنظیمات */
         .fab-wrapper {
             position: fixed;
-            bottom: 20px; /* فاصله از پایین */
-            right: 20px;  /* فاصله از راست */
+            bottom: 20px;
+            right: 20px;
             display: flex;
-            flex-direction: column-reverse; /* قرار دادن دکمه اصلی در پایین و باز شدن به سمت بالا */
-            align-items: center; /* وسط‌چین کردن دکمه بالایی نسبت به دکمه دایره‌ای */
-            gap: 12px; /* فاصله بین دکمه دایره‌ای و دکمه باز شده */
+            flex-direction: column-reverse;
+            align-items: center;
+            gap: 12px;
             z-index: 1000;
             font-family: iransans, system-ui, sans-serif;
         }
-
 
         .fab-settings-btn {
             width: 48px;
@@ -59,7 +225,7 @@
         }
 
         .fab-settings-btn.active svg {
-            transform: rotate(135deg); /* چرخش نرم هنگام باز شدن */
+            transform: rotate(135deg);
         }
 
         .fab-action-btn {
@@ -90,16 +256,6 @@
             pointer-events: auto;
         }
 
-        /* نوار پیشرفت ادغام‌شده در پس‌زمینه دکمه */
-        .fab-progress-fill {
-            position: absolute;
-            top: 0; left: 0; bottom: 0;
-            width: 0%;
-            background: #3b82f6; /* رنگ آبی مدرن */
-            z-index: 1;
-            transition: width 0.4s ease;
-        }
-
         .fab-content {
             position: relative;
             z-index: 2;
@@ -109,17 +265,7 @@
             width: 100%;
             justify-content: center;
         }
-
-        .fab-spinner {
-            animation: spin 1s linear infinite;
-            display: none;
-        }
-
-        @keyframes spin {
-            100% { transform: rotate(360deg); }
-        }
     </style>
-
 </head>
 <body>
     <div id="main-content">
@@ -127,24 +273,51 @@
             <img src="{% static 'images/logo.png' %}" alt="لوگو صندوق" class="site-logo">
             <img src="{% static 'images/bigdata_logo.png' %}" alt="لوگو بیگ دیتا" class="site-logo">
         </div>
-        
 
         <div class="container">
             <header>
                 <h1>سیستم پرسش و پاسخ هوشمند MSTID</h1>
             </header>
-            
+
             <form id="qa-form" style="display: flex; gap: 10px; align-items: flex-start;">
+                {% csrf_token %}
                 <div style="display: flex; flex-direction: column; flex-grow: 1;">
                     <div class="input-wrapper">
                         <input type="text" id="query-input" placeholder="سوال خود را اینجا بپرسید..." required style="width: 100%;">
                         <button type="button" id="clear-btn" class="clear-btn" title="پاک کردن">&times;</button>
                     </div>
 
-                    <div style="display: flex; align-items: center; gap: 8px; margin-top: 4px;">
+                    <div style="display: flex; align-items: center; gap: 8px; margin-top: 6px;">
                         <input type="checkbox" id="need-answer-checkbox" checked>
                         <label for="need-answer-checkbox" style="word-spacing: -2px;">تولید پاسخ نهایی با مدل زبانی</label>
                     </div>
+
+                    <div id="auth-status-banner">
+                    {% if request.user.is_authenticated %}
+                    <div class="user-authenticated-banner" role="status">
+                        <div class="user-authenticated-info">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <span>
+                                <strong>{{ request.user.get_full_name|default:request.user.username }}</strong> عزیز، خوش آمدید! ورود شما با موفقیت انجام شد و دسترسی کامل به جزئیات تمامی اسناد (از جمله <strong>«پایان‌نامه‌ها»</strong>) و پاسخ‌های هوشمند برای شما فعال است.
+                            </span>
+                        </div>
+                        <a href="{% url 'custom_logout' %}" class="logout-link">خروج</a>
+                    </div>
+                    {% else %}
+                    <div class="guest-access-hint" role="note">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="16" x2="12" y2="12"></line>
+                            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                        </svg>
+                        <span>
+                            شما به عنوان کاربر مهمان در حال استفاده از سامانه هستید. مشاهده جزئیات کامل اسناد <strong>«پایان‌نامه»</strong> و استفاده از محتوای آن‌ها در تولید پاسخ هوشمند، نیازمند <a href="#" onclick="event.preventDefault(); showAuthModal();">ورود به حساب کاربری</a> است. (دسترسی به فراخوان‌های پژوهشی و سوالات متداول آزاد است.)
+                        </span>
+                    </div>
+                    {% endif %}
+                </div>
                 </div>
 
                 <button type="submit" title="ارسال" style="display: flex; justify-content: center; align-items: center; width: 45px; height: 45px; border-radius: 50%; padding: 0; background-color: #0056b3; color: white; border: none; cursor: pointer; flex-shrink: 0; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); transition: box-shadow 0.2s ease;">
@@ -153,7 +326,6 @@
                         <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
                     </svg>
                 </button>
-
             </form>
 
             <div id="loader" style="display: none;">در حال جستجو و تحلیل... لطفا شکیبا باشید.</div>
@@ -170,9 +342,9 @@
                 </section>
             </div>
         </div>
-        
     </div>
 
+    <!-- مودال نمایش جزئیات کامل مدرک -->
     <div id="doc-modal" class="modal hidden">
         <div class="modal-card">
             <span id="close-modal" class="close-icon">&times;</span>
@@ -180,127 +352,55 @@
         </div>
     </div>
 
-        <!-- HTML مودال خطا -->
+    <!-- مودال الزام به ورود برای مشاهده جزئیات پایان‌نامه -->
+    <div id="auth-required-modal" class="custom-modal-overlay" onclick="if(event.target === this) closeAuthModal()">
+        <div class="custom-modal-box" style="text-align: right;">
+            <div style="text-align: center;">
+                <div class="auth-modal-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                </div>
+                <h3 style="margin: 0 0 8px; color: #0f172a; font-size: 18px;">ورود به حساب کاربری</h3>
+                <p style="margin: 0 0 16px; color: #475569; font-size: 13.5px; line-height: 1.7;">
+                    برای مشاهده جزئیات کامل <strong>«پایان‌نامه»</strong> و بهره‌مندی از آن‌ها در پاسخ هوشمند، وارد حساب کاربری خود شوید.
+                </p>
+            </div>
 
-    <!-- مودال نمایش خطا -->
-    <div id="error-modal" onclick="if(event.target === this) closeErrorModal()" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); z-index: 1000; justify-content: center; align-items: center;">
-        <div style="background: white; padding: 20px; border-radius: 8px; max-width: 400px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-            <h3 style="margin-top: 0; color: #dc3545;">خطا در دانلود</h3>
-            <!-- این همان آیدی است که جاوااسکریپت به دنبال آن می‌گردد -->
-            <p id="error-modal-message" style="margin-bottom: 20px;"></p>
-            <button onclick="closeErrorModal()" style="padding: 8px 16px; background-color: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer;">متوجه شدم</button>
+            <form id="inline-login-form" style="display: flex; flex-direction: column; gap: 12px;">
+                <div>
+                    <label for="inline-username" style="display: block; font-size: 13px; color: #334155; margin-bottom: 4px; font-weight: 500;">نام کاربری</label>
+                    <input type="text" id="inline-username" required autocomplete="username"
+                        style="width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; box-sizing: border-box;">
+                </div>
+                <div>
+                    <label for="inline-password" style="display: block; font-size: 13px; color: #334155; margin-bottom: 4px; font-weight: 500;">رمز عبور</label>
+                    <input type="password" id="inline-password" required autocomplete="current-password"
+                        style="width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; box-sizing: border-box;">
+                </div>
+
+                <div id="inline-login-error" style="display: none; color: #dc2626; background: #fef2f2; border: 1px solid #fecaca; padding: 8px 10px; border-radius: 6px; font-size: 13px; text-align: center;"></div>
+
+                <div class="auth-modal-actions" style="margin-top: 8px;">
+                    <button type="submit" id="inline-login-submit" class="btn-primary-modal" style="flex: 1;">ورود و بازگشایی محتوا</button>
+                    <button type="button" onclick="closeAuthModal()" class="btn-secondary-modal">انصراف</button>
+                </div>
+            </form>
         </div>
     </div>
 
-
-    <style>
-        .error-modal-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.4);
-            backdrop-filter: blur(4px);
-            display: flex; justify-content: center; align-items: center;
-            z-index: 9999; dir: rtl;
-        }
-        .error-modal-box {
-            background: white; padding: 20px 30px; border-radius: 8px;
-            text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-            min-width: 300px;
-        }
-    </style>
-
-
-    <!-- <div class="fab-wrapper">
-        <button class="fab-settings-btn" id="fab-settings-btn" title="تنظیمات">
-            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-            </svg>
-        </button>
-
-        <button class="fab-action-btn" id="fab-action-btn">
-            <div class="fab-progress-fill" id="fab-progress-fill"></div>
-            <div class="fab-content">
-                <svg id="fab-icon-default" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                </svg>
-                <svg id="fab-icon-spinner" class="fab-spinner" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
-                </svg>
-                <span id="fab-text">شروع کرالینگ</span>
-            </div>
-        </button>
+    <!-- مودال نمایش خطا -->
+    <div id="error-modal" class="custom-modal-overlay" onclick="if(event.target === this) closeErrorModal()">
+        <div class="custom-modal-box">
+            <h3 style="margin-top: 0; color: #dc3545;">خطا در دانلود</h3>
+            <p id="error-modal-message" style="margin-bottom: 20px; color: #334155;"></p>
+            <button type="button" onclick="closeErrorModal()" class="btn-primary-modal">متوجه شدم</button>
+        </div>
     </div>
 
-    <script src="{% static 'js/script.js' %}"></script>
-
-    <script>
-        const settingsBtn = document.getElementById('fab-settings-btn');
-        const actionBtn = document.getElementById('fab-action-btn');
-        const progressFill = document.getElementById('fab-progress-fill');
-        const fabText = document.getElementById('fab-text');
-        const iconDefault = document.getElementById('fab-icon-default');
-        const iconSpinner = document.getElementById('fab-icon-spinner');
-        
-        let isCrawling = false;
-
-        // باز و بسته شدن نرم دکمه
-        settingsBtn.addEventListener('click', () => {
-            if (isCrawling) return; // جلوگیری از بسته شدن حین عملیات
-            settingsBtn.classList.toggle('active');
-            actionBtn.classList.toggle('show');
-        });
-
-        // عملیات کرالینگ
-        actionBtn.addEventListener('click', () => {
-            if (isCrawling) return;
-            isCrawling = true;
-            
-            // تغییر حالت دکمه به در حال پردازش
-            fabText.innerText = 'در حال کرالینگ...';
-            iconDefault.style.display = 'none';
-            iconSpinner.style.display = 'block';
-            actionBtn.style.cursor = 'default';
-            progressFill.style.width = '$0\%$';
-            progressFill.style.backgroundColor = '#3b82f6';
-            
-            let progress = 0;
-            const interval = setInterval(() => {
-                progress += Math.floor(Math.random() * 15) + 5;
-                if (progress >= 100) progress = 100;
-                
-                progressFill.style.width = `${progress}%`;
-                fabText.innerText = `کرالینگ... %${progress}`;
-                
-                if (progress === 100) {
-                    clearInterval(interval);
-                    
-                    // اتمام موفقیت‌آمیز
-                    setTimeout(() => {
-                        fabText.innerText = 'تکمیل شد';
-                        progressFill.style.backgroundColor = '#10b981'; // رنگ سبز
-                        iconSpinner.style.display = 'none';
-                        iconDefault.style.display = 'block';
-                        
-                        // مخفی کردن و ریست بعد از ۲ ثانیه
-                        setTimeout(() => {
-                            isCrawling = false;
-                            settingsBtn.classList.remove('active');
-                            actionBtn.classList.remove('show');
-                            
-                            setTimeout(() => {
-                                fabText.innerText = 'شروع کرالینگ';
-                                progressFill.style.width = '$0\%$';
-                                actionBtn.style.cursor = 'pointer';
-                            }, 400); // صبر برای اتمام انیمیشن بسته‌شدن
-                        }, 2000);
-                    }, 400);
-                }
-            }, 500);
-        });
-    </script> -->
-
+    <!-- دکمه شناور -->
     <div class="fab-wrapper">
-        <!-- دکمه تنظیمات (پایین) -->
         <button class="fab-settings-btn" id="fab-settings-btn" title="تنظیمات">
             <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
@@ -308,8 +408,17 @@
             </svg>
         </button>
 
-        <!-- دکمه ورود به ادمین -->
-        <a href="{% url 'panel_login' %}" target="_blank" class="fab-action-btn" id="fab-login-btn" style="text-decoration: none;">
+        {% if is_authenticated %}
+        <a href="{% url 'panel_dashboard' %}" class="fab-action-btn" id="fab-login-btn" style="text-decoration: none; background-color: #059669;">
+            <div class="fab-content">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span>پنل مدیریت</span>
+            </div>
+        </a>
+        {% else %}
+        <a href="{% url 'panel_login' %}?next={{ request.path }}" class="fab-action-btn" id="fab-login-btn" style="text-decoration: none;">
             <div class="fab-content">
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"></path>
@@ -317,19 +426,49 @@
                 <span>ورود</span>
             </div>
         </a>
+        {% endif %}
     </div>
 
-    <script>
+    <!-- <script>
+        // وضعیت احراز هویت کاربر برای استفاده در اسکریپت اصلی
+        window.IS_AUTHENTICATED = {{ is_authenticated|yesno:"true,false" }};
+
         const settingsBtn = document.getElementById('fab-settings-btn');
         const loginBtn = document.getElementById('fab-login-btn');
 
-        // باز و بسته شدن دکمه ورود
         settingsBtn.addEventListener('click', () => {
             settingsBtn.classList.toggle('active');
             loginBtn.classList.toggle('show');
         });
-    </script>
+    </script> -->
 
+    <!-- {{ is_authenticated|json_script:"is-authenticated" }} -->
+
+    <!-- <script>
+        const isAuthenticated = JSON.parse(
+            document.getElementById('is-authenticated').textContent
+        );
+
+        window.IS_AUTHENTICATED = isAuthenticated;
+
+        const settingsBtn = document.getElementById('fab-settings-btn');
+        const loginBtn = document.getElementById('fab-login-btn');
+
+        settingsBtn.addEventListener('click', () => {
+            settingsBtn.classList.toggle('active');
+            loginBtn.classList.toggle('show');
+        });
+    </script> -->
+    
+    {{ request.user.is_authenticated|json_script:"is-authenticated" }}
+
+    <script>
+        window.IS_AUTHENTICATED = JSON.parse(
+            document.getElementById('is-authenticated').textContent
+        );
+
+        window.LOGOUT_URL = "{% url 'custom_logout' %}";
+    </script>
 
     <script src="{% static 'js/script.js' %}"></script>
 </body>

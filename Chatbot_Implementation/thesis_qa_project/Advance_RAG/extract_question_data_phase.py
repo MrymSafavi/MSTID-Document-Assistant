@@ -4,8 +4,8 @@ import time
 from pydantic import BaseModel, Field
 from typing import Dict, Optional
 from langchain_core.output_parsers import PydanticOutputParser
-from Final_Codes.prompts import QUESTION_EXTRACT_DATA_PROMPT
-from Final_Codes.config import llm
+from Advance_RAG.prompts import QUESTION_EXTRACT_DATA_PROMPT
+from Advance_RAG.config import llm
 import types
 
 class QueryExtraction(BaseModel):
